@@ -1,0 +1,53 @@
+<h2 mat-dialog-title>Nova movimentação</h2>
+
+<div mat-dialog-content class="content">
+  <mat-form-field appearance="outline">
+    <mat-label>Produto</mat-label>
+    <mat-select [formControl]="form.controls.codigoProduto">
+      <mat-option *ngFor="let p of productsList" [value]="p.codigoProduto">
+        {{ p.codigoProduto }} - {{ p.descricaoProduto }} (Estoque: {{ p.estoque }})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo</mat-label>
+    <mat-select [formControl]="form.controls.tipo">
+      <mat-option value="ENTRADA">Entrada</mat-option>
+      <mat-option value="SAIDA">Saída</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Unidade</mat-label>
+    <mat-select [formControl]="form.controls.unidade">
+      <mat-option *ngFor="let u of units" [value]="u.unidade">
+        {{ u.unidade }} (fator {{ u.fator }})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Quantidade</mat-label>
+    <input matInput type="number" [formControl]="form.controls.quantidade" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full">
+    <mat-label>Descrição</mat-label>
+    <input matInput [formControl]="form.controls.descricao" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Data</mat-label>
+    <input matInput [matDatepicker]="dp" [formControl]="form.controls.data" />
+    <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+    <mat-datepicker #dp></mat-datepicker>
+  </mat-form-field>
+
+  <div class="error" *ngIf="errorMsg">{{ errorMsg }}</div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="save()">Salvar</button>
+</div>

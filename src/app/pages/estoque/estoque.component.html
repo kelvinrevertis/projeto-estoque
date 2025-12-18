@@ -1,0 +1,94 @@
+<mat-card>
+    <mat-card-content class="filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Buscar</mat-label>
+        <input matInput [formControl]="filters.controls.texto" placeholder="Descrição, ID, produto..." />
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>Produto</mat-label>
+        <mat-select [formControl]="filters.controls.codigoProduto">
+          <mat-option [value]="null">Todos</mat-option>
+          <mat-option *ngFor="let p of productsList" [value]="p.codigoProduto">
+            {{ p.codigoProduto }} - {{ p.descricaoProduto }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo</mat-label>
+        <mat-select [formControl]="filters.controls.tipo">
+          <mat-option value="TODOS">Todos</mat-option>
+          <mat-option value="ENTRADA">Entrada</mat-option>
+          <mat-option value="SAIDA">Saída</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>De</mat-label>
+        <input matInput [matDatepicker]="dpDe" [formControl]="filters.controls.de" />
+        <mat-datepicker-toggle matSuffix [for]="dpDe"></mat-datepicker-toggle>
+        <mat-datepicker #dpDe></mat-datepicker>
+      </mat-form-field>
+  
+      <mat-form-field appearance="outline">
+        <mat-label>Até</mat-label>
+        <input matInput [matDatepicker]="dpAte" [formControl]="filters.controls.ate" />
+        <mat-datepicker-toggle matSuffix [for]="dpAte"></mat-datepicker-toggle>
+        <mat-datepicker #dpAte></mat-datepicker>
+      </mat-form-field>
+  
+      <button mat-raised-button color="primary" (click)="openNewMovement()">
+        <mat-icon>add</mat-icon>
+        Nova movimentação
+      </button>
+    </mat-card-content>
+  </mat-card>
+  
+  <mat-card class="table-card">
+    <mat-card-content>
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="data">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Data</th>
+          <td mat-cell *matCellDef="let m">{{ m.data | date:'short' }}</td>
+        </ng-container>
+  
+        <ng-container matColumnDef="produto">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Produto</th>
+          <td mat-cell *matCellDef="let m">{{ productLabel(m.codigoProduto) }}</td>
+        </ng-container>
+  
+        <ng-container matColumnDef="descricao">
+          <th mat-header-cell *matHeaderCellDef>Descrição</th>
+          <td mat-cell *matCellDef="let m">
+            <div class="desc">
+              <div class="title">{{ m.descricao }}</div>
+              <div class="sub">ID: {{ m.id }} <span *ngIf="m.reversedFromId">• Estorno</span></div>
+            </div>
+          </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="qtde">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Qtde (UN)</th>
+          <td mat-cell *matCellDef="let m">
+            {{ tipoMov(m) }} • {{ m.qtde }}
+          </td>
+        </ng-container>
+  
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let m">
+            <button mat-button color="warn" (click)="reverse(m)" [disabled]="!canReverse(m)">
+              Estornar
+            </button>
+          </td>
+        </ng-container>
+  
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+  
+      <mat-paginator [pageSize]="10" [pageSizeOptions]="[5,10,25]"></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+  
